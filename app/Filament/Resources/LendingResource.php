@@ -1,0 +1,114 @@
+<?php
+
+namespace App\Filament\Resources;
+
+use App\Filament\Resources\LendingResource\Pages;
+use App\Filament\Resources\LendingResource\RelationManagers;
+use App\Models\Lending;
+use BezhanSalleh\FilamentShield\Contracts\HasShieldPermissions;
+use Filament\Forms;
+use Filament\Forms\Form;
+use Filament\Resources\Resource;
+use Filament\Tables;
+use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\SoftDeletingScope;
+
+class LendingResource extends Resource implements HasShieldPermissions
+{
+    protected static ?string $model = Lending::class;
+
+    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+
+    public static function getPermissionPrefixes(): array
+    {
+        return [
+            'view',
+            'view_any',
+            'view_all',
+            'create',
+            'update',
+            'update_all',
+            'delete',
+            'delete_any',
+            'delete_all',
+            'approval_panmud_hukum',
+            'approval_panitera_pengganti',
+            'approval_ketua_pengadilan',
+        ];
+    }
+
+    public static function getEloquentQuery(): Builder
+    {
+        $query = parent::getEloquentQuery();
+
+        // Izinkan role tertentu melihat semua (opsional)
+        if (auth()->user()?->hasPermissionTo('view_all_lending')) {
+            return $query;
+        }
+
+        return $query->where('created_by', auth()->id())->orWhere('user_id', auth()->id());
+        // atau ->where('created_by', auth()->id());
+    }
+
+    public static function form(Form $form): Form
+    {
+        return $form
+            ->schema([
+                Forms\Components\Select::make('user_id')->label(__('User'))
+                ->relationship('user', 'name')->required(),
+                Forms\Components\Select::make('division_id')->label(__('Division'))
+                ->relationship('division', 'name')->required(),
+                Forms\Components\TextInput::make('nomor_perkara')->label(__('Nomor Perkara'))->required(),
+                Forms\Components\TextInput::make('tujuan_peminjaman')->label(__('Tujuan Peminjaman'))->required(),
+                Forms\Components\TextInput::make('durasi_peminjaman')->label(__('Durasi Peminjaman'))->type('number')->maxValue(3)->minValue(1)->required(),
+                Forms\Components\TextInput::make('tanggal_peminjaman')->label(__('Tanggal Peminjaman'))->type('date')->required(),
+                Forms\Components\TextInput::make('tanggal_pengembalian')->label(__('Tanggal Pengembalian'))->type('date'),
+                Forms\Components\TextInput::make('last_state')
+                    ->label(__('Last State'))
+                    ->disabled()
+                    ->dehydrated(false)
+                    ->formatStateUsing(fn ($record) => $record?->last_state?->state_label),
+            ]);
+    }
+
+    public static function table(Table $table): Table
+    {
+        return $table
+            ->columns([
+                Tables\Columns\TextColumn::make('nomor_perkara')->label(__('Nomor Perkara')),
+                Tables\Columns\TextColumn::make('tujuan_peminjaman')->label(__('Tujuan Peminjaman')),
+                Tables\Columns\TextColumn::make('user.name')->label(__('User')),
+                Tables\Columns\TextColumn::make('durasi_peminjaman')->label(__('Durasi Peminjaman')),
+                Tables\Columns\TextColumn::make('division.name')->label(__('Division')),
+                Tables\Columns\TextColumn::make('created_by')->label(__('Created By'))->getStateUsing(fn ($record) => $record?->creator?->name),
+            ])
+            ->filters([
+                //
+            ])
+            ->actions([
+                Tables\Actions\EditAction::make(),
+            ])
+            ->bulkActions([
+                Tables\Actions\BulkActionGroup::make([
+                    Tables\Actions\DeleteBulkAction::make(),
+                ]),
+            ]);
+    }
+
+    public static function getRelations(): array
+    {
+        return [
+            //
+        ];
+    }
+
+    public static function getPages(): array
+    {
+        return [
+            'index' => Pages\ListLendings::route('/'),
+            'create' => Pages\CreateLending::route('/create'),
+            'edit' => Pages\EditLending::route('/{record}/edit'),
+        ];
+    }
+}
