@@ -43,6 +43,7 @@ class User extends Authenticatable implements FilamentUser
         'name',
         'email',
         'password',
+        'person_id',
     ];
 
     /**

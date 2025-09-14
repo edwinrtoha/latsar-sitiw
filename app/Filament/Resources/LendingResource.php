@@ -33,7 +33,7 @@ class LendingResource extends Resource implements HasShieldPermissions
             'delete_any',
             'delete_all',
             'approval_panmud_hukum',
-            'approval_panitera_pengganti',
+            'approval_panitera',
             'approval_ketua_pengadilan',
         ];
     }
@@ -47,7 +47,18 @@ class LendingResource extends Resource implements HasShieldPermissions
             return $query;
         }
 
+        $approval_roles = [
+            'approval_panmud_hukum_lending',
+            'approval_panitera_pengganti_lending',
+            'approval_ketua_pengadilan_lending',
+        ];
+        foreach ($approval_roles as $approval_role) {
+            if (auth()->user()?->hasPermissionTo($approval_role)) {
+                return $query;
+            }
+        }
         return $query->where('created_by', auth()->id())->orWhere('user_id', auth()->id());
+
         // atau ->where('created_by', auth()->id());
     }
 
@@ -55,10 +66,10 @@ class LendingResource extends Resource implements HasShieldPermissions
     {
         return $form
             ->schema([
-                Forms\Components\Select::make('user_id')->label(__('User'))
-                ->relationship('user', 'name')->required(),
-                Forms\Components\Select::make('division_id')->label(__('Division'))
-                ->relationship('division', 'name')->required(),
+                // Forms\Components\Select::make('user_id')->label(__('User'))
+                // ->relationship('user', 'name')->required(),
+                // Forms\Components\Select::make('division_id')->label(__('Division'))
+                // ->relationship('division', 'name')->required(),
                 Forms\Components\TextInput::make('nomor_perkara')->label(__('Nomor Perkara'))->required(),
                 Forms\Components\TextInput::make('tujuan_peminjaman')->label(__('Tujuan Peminjaman'))->required(),
                 Forms\Components\TextInput::make('durasi_peminjaman')->label(__('Durasi Peminjaman'))->type('number')->maxValue(3)->minValue(1)->required(),

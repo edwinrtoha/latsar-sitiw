@@ -47,6 +47,13 @@ class UserResource extends Resource
                     ->preload()
                     ->searchable()
                     ->columnSpanFull(),
+                Forms\Components\Select::make('person_id')
+                    ->label(__('Person'))
+                    ->relationship('person', 'name')
+                    ->searchable()
+                    ->preload()
+                    ->columnSpanFull()
+                    ->nullable(),
             ]);
     }
 

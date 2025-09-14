@@ -1,0 +1,92 @@
+{
+    "workflow_name": "Lending Workflow",
+    "model_type": "App\\Models\\Lending",
+    "states": [
+        {
+            "state_name": "approved_by_panmud_hukum",
+            "state_label": "Approve by Panmud Hukum",
+            "color": "#28a745",
+            "button_color": "#28a745",
+            "icon": null
+        },
+        {
+            "state_name": "rejected_by_panmud_hukum",
+            "state_label": "Reject by Panmud Hukum",
+            "color": "#dc3545",
+            "button_color": "#dc3545",
+            "icon": null
+        },
+        {
+            "state_name": "approved_by_panitera",
+            "state_label": "Approve by Panitera",
+            "color": "#28a745",
+            "button_color": "#28a745",
+            "icon": null
+        },
+        {
+            "state_name": "rejected_by_panitera",
+            "state_label": "Reject by Panitera",
+            "color": "#dc3545",
+            "button_color": "#dc3545",
+            "icon": null
+        },
+        {
+            "state_name": "approved_by_ketua_pengadilan",
+            "state_label": "Approve by Ketua Pengadilan",
+            "color": "#28a745",
+            "button_color": "#28a745",
+            "icon": null
+        },
+        {
+            "state_name": "rejected_by_ketua_pengadilan",
+            "state_label": "Reject by Ketua Pengadilan",
+            "color": "#dc3545",
+            "button_color": "#dc3545",
+            "icon": null
+        }
+    ],
+    "transitions": [
+        {
+            "from_state": null,
+            "to_state": "approved_by_panmud_hukum",
+            "permissions": [
+                "approval_panmud_hukum_lending"
+            ]
+        },
+        {
+            "from_state": null,
+            "to_state": "rejected_by_panmud_hukum",
+            "permissions": [
+                "approval_panmud_hukum_lending"
+            ]
+        },
+        {
+            "from_state": "approved_by_panmud_hukum",
+            "to_state": "approved_by_panitera",
+            "permissions": [
+                "approval_panitera_lending"
+            ]
+        },
+        {
+            "from_state": "approved_by_panmud_hukum",
+            "to_state": "rejected_by_panitera",
+            "permissions": [
+                "approval_panitera_lending"
+            ]
+        },
+        {
+            "from_state": "approved_by_panitera",
+            "to_state": "approved_by_ketua_pengadilan",
+            "permissions": [
+                "approval_ketua_pengadilan_lending"
+            ]
+        },
+        {
+            "from_state": "approved_by_panitera",
+            "to_state": "rejected_by_ketua_pengadilan",
+            "permissions": [
+                "approval_ketua_pengadilan_lending"
+            ]
+        }
+    ]
+}

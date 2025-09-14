@@ -2,8 +2,8 @@
 
 namespace App\Models;
 
+use App\Traits\ModelHasWorkflow;
 use Edwinrtoha\Laravelboilerplate\Models\ModelStd;
-use Edwinrtoha\Laravelboilerplate\Traits\ModelHasWorkflow;
 use Illuminate\Support\Facades\Auth;
 
 class Lending extends ModelStd
@@ -16,6 +16,17 @@ class Lending extends ModelStd
         static::creating(function ($model) {
             if (Auth::check()) {
                 $model->created_by = Auth::id();
+
+                if ($model->user_id == null) {
+                    $model->user_id = Auth::id();
+                }
+
+                if ($model->division_id == null) {
+                    if (!Auth::user()->person?->employee) {
+                        throw new \Exception("Peminjaman berkas hanya bisa dilakukan oleh pegawai");
+                    }
+                    $model->division_id = Auth::user()->person->employee->division_id;
+                }
             }
         });
     }

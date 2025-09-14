@@ -12,9 +12,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('workflow_transition_permissions', function (Blueprint $table) {
-            $table->id();
+            $table->uuid('id')->primary();
             $table->foreignUuid('workflow_transition_id')->constrained('workflow_transitions')->cascadeOnDelete()->cascadeOnUpdate();
-            $table->foreignId('permission_id')->constrained('permissions')->cascadeOnDelete()->cascadeOnUpdate();
+            $table->foreignUuid('permission_id')->references('uuid')->on('permissions')->cascadeOnDelete()->cascadeOnUpdate();
             $table->timestamps();
         });
     }

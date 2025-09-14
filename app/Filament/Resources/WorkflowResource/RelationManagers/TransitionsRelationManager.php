@@ -42,7 +42,7 @@ class TransitionsRelationManager extends RelationManager
                     ]),
                 Forms\Components\Select::make('to_state_id')
                     ->relationship('fromState', 'state_name')
-                    ->label(__('From State'))
+                    ->label(__('To State'))
                     ->required()
                     ->searchable()
                     ->preload()
