@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('workflow_transition_permissions', function (Blueprint $table) {
             $table->uuid('id')->primary();
             $table->foreignUuid('workflow_transition_id')->constrained('workflow_transitions')->cascadeOnDelete()->cascadeOnUpdate();
-            $table->foreignUuid('permission_id')->references('uuid')->on('permissions')->cascadeOnDelete()->cascadeOnUpdate();
+            $table->foreignId('permission_id')->references('id')->on('permissions')->cascadeOnDelete()->cascadeOnUpdate();
             $table->timestamps();
         });
     }
