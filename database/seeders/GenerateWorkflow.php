@@ -63,7 +63,7 @@ class GenerateWorkflow extends Seeder
                     \App\Models\WorkflowTransitionPermission::firstOrCreate(
                         [
                             'workflow_transition_id' => $transition_->id,
-                            'permission_id' => \App\Models\Permission::firstWhere('name', $permission)->uuid,
+                            'permission_id' => \App\Models\Permission::firstWhere('name', $permission)->id,
                         ]
                     );
                 });
