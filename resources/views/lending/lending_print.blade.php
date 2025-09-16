@@ -5,9 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lending Print</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script>
+        window.onload = function() {
+            window.print();
+        };
+    </script>
 </head>
 <body>
-    <div class="container flex flex-col h-screen mx-auto">
+    <div class="container max-w-3xl flex flex-col h-screen mx-auto">
         <header class="flex flex-col">
             <div class="grid grid-cols-6 items-center">
                 <div class="text-center">
@@ -39,27 +44,27 @@
             <div class="flex flex-grow flex-col h-full w-full">
                 <table class="w-full">
                     <tr>
-                        <td class="w-1/4">Nama</td>
+                        <td class="w-2/7">Nama</td>
                         <td class="px-1">:</td>
-                        <td class="w-full border-dotted border-b-2">{{ $data['user']['name'] }}</td>
+                        <td class="w-full border-dotted border-b-2">{{ $data->user->person->name }}</td>
                     </tr>
                     <tr>
-                        <td class="w-1/4">NIP</td>
+                        <td class="w-2/7">NIP</td>
                         <td class="px-1">:</td>
-                        <td class="w-full border-dotted border-b-2">&nbsp;</td>
+                        <td class="w-full border-dotted border-b-2">{{ $data->user->person->employee->employee_number }}</td>
                     </tr>
                     <tr>
-                        <td class="w-1/4">BAGIAN</td>
+                        <td class="w-2/7">BAGIAN</td>
                         <td class="px-1">:</td>
-                        <td class="w-full border-dotted border-b-2">{{ $data['division']['name'] }}</td>
+                        <td class="w-full border-dotted border-b-2">{{ $data->user->person->employee->division->name }}</td>
                     </tr>
                     <tr>
-                        <td class="w-1/4">NOMOR PERKARA</td>
+                        <td class="w-2/7">NOMOR PERKARA</td>
                         <td class="px-1">:</td>
                         <td class="w-full border-dotted border-b-2">{{ $data['nomor_perkara'] }}</td>
                     </tr>
                     <tr>
-                        <td class="w-1/4">TUJUAN PEMINJAMAN</td>
+                        <td class="w-2/7">TUJUAN PEMINJAMAN</td>
                         <td class="px-1">:</td>
                         <td class="w-full border-dotted border-b-2">{{ $data['tujuan_peminjaman'] }}</td>
                     </tr>
@@ -85,37 +90,31 @@
                 </table>
             </div>
 
-            <div class="flex flex-col gap-10 pb-20">
-                <table class="w-full">
-                    <tr class="w-full">
-                        <td class="text-center">Peminjam</td>
-                        <td class="text-center">Meneliti<br>Panitera Muda Hukum</td>
-                        <td class="text-center">Menyetujui<br>Panitera</td>
-                    </tr>
-                    <tr class="w-full">
-                        <td class="h-[3cm]"></td>
-                        <td class="h-[3cm]"></td>
-                        <td class="h-[3cm]"></td>
-                    </tr>
-                    <tr class="w-full">
-                        <td class="text-center">{{ $data['user']['name'] }}</td>
-                        <td class="text-center">ABDUL RAHIM, S.H</td>
-                        <td class="text-center">HJ. WAHIDA ACHMAD, S.H</td>
-                    </tr>
-                </table>
-    
-    
-                <table class="w-full">
-                    <tr>
-                        <td class="text-center">Mengetahui,<br>Ketua Pengadilan Negeri Sinjai Kelas II</td>
-                    </tr>
-                    <tr>
-                        <td class="h-[3cm]"></td>
-                    </tr>
-                    <tr>
-                        <td class="text-center">ANTHONIE SPILKAM MONA,S.H.,M.H.</td>
-                    </tr>
-                </table>
+            <div class="grid grid-cols-3 gap-10 pb-20 text-center">
+                <div class="flex flex-col">
+                    <div>Peminjam</div>
+                    <div>&nbsp;</div>
+                    <div class="h-[3cm]"></div>
+                    <div>{{ $data['user']['name'] }}</div>
+                </div>
+                <div class="flex flex-col">
+                    <div>Meneliti</div>
+                    <div>Panitera Muda Hukum</div>
+                    <div class="h-[3cm]"></div>
+                    <div>{{ $data->workflow_histories->where('state.state_name', 'approved_by_panmud_hukum')->first()->creator->person->name }}</div>
+                </div>
+                <div class="flex flex-col">
+                    <div>Menyetujui</div>
+                    <div>Panitera</div>
+                    <div class="h-[3cm]"></div>
+                    <div>{{ $data->workflow_histories->where('state.state_name', 'approved_by_panitera')->first()?->creator->person->name }}</div>
+                </div>
+                <div class="flex flex-col col-span-full">
+                    <div>Mengetahui</div>
+                    <div>Ketua Pengadilan Negeri Sinjai Kelas II</div>
+                    <div class="h-[3cm]"></div>
+                    <div>ANTHONIE SPILKAM MONA,S.H.,M.H.</div>
+                </div>
             </div>
         </div>
     </div>
