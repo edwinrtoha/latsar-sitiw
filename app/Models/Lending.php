@@ -11,6 +11,11 @@ class Lending extends ModelStd
     use ModelHasWorkflow;
     var $appends = ['next_states', 'last_state'];
 
+    public function workflow_histories()
+    {
+        return $this->morphMany(WorkflowHistory::class, 'model', 'model_type', 'model_id');
+    }
+
     protected static function booted()
     {
         static::creating(function ($model) {

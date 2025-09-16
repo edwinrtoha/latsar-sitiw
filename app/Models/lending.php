@@ -27,10 +27,10 @@ class Lending extends ModelStd
                 }
 
                 if ($model->division_id == null) {
-                    if (!Auth::user()->person?->employee) {
-                        throw new \Exception("Peminjaman berkas hanya bisa dilakukan oleh pegawai");
-                    }
-                    $model->division_id = Auth::user()->person->employee->division_id;
+                    // if (!Auth::user()->person?->employee) {
+                    //     throw new \Exception("Peminjaman berkas hanya bisa dilakukan oleh pegawai");
+                    // }
+                    $model->division_id = Auth::user()->person?->employee?->division_id ?? null;
                 }
             }
         });
