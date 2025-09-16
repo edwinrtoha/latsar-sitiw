@@ -1,0 +1,26 @@
+{
+	# Opsional tapi bagus untuk Laravel + FrankenPHP
+	frankenphp
+	order php_server before file_server
+	# debug
+}
+
+:80 {
+	root * /app/public
+	encode zstd gzip
+
+	# Jalankan PHP via FrankenPHP (mode klasik)
+	php_server
+
+	# Semua request yang bukan file fisik -> index.php
+	@notStatic {
+		not file
+	}
+	rewrite @notStatic /index.php
+
+	# Static files
+	file_server
+
+	# Healthcheck sederhana
+	respond /healthz 200
+}

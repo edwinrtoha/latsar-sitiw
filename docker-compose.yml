@@ -1,0 +1,94 @@
+version: "3.9"
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: myorg/laravel-frankenphp:latest
+    container_name: app-frankenphp
+    env_file:
+      - docker/app.env
+    ports:
+      - "8088:80"
+    depends_on:
+      - db
+      - redis
+    volumes:
+      # Dev only: uncomment untuk hot-reload (di prod sebaiknya tidak mount)
+      # - .:/app
+      - storage:/app/storage
+      - cache:/app/bootstrap/cache
+      - ./docker/Caddyfile:/etc/caddy/Caddyfile
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost/healthz || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  queue:
+    image: myorg/laravel-frankenphp:latest
+    container_name: worker-queue
+    depends_on:
+      - app
+      - redis
+      - db
+    env_file:
+      - docker/app.env
+    working_dir: /app
+    command: ["php", "artisan", "queue:work", "--sleep=1", "--tries=3", "--verbose"]
+    volumes:
+      - storage:/app/storage
+      - cache:/app/bootstrap/cache
+      # Dev only:
+      # - .:/app
+    restart: unless-stopped
+
+  scheduler:
+    image: myorg/laravel-frankenphp:latest
+    container_name: worker-scheduler
+    depends_on:
+      - app
+      - redis
+      - db
+    env_file:
+      - docker/app.env
+    working_dir: /app
+    command: ["php", "artisan", "schedule:work"]
+    volumes:
+      - storage:/app/storage
+      - cache:/app/bootstrap/cache
+      # Dev only:
+      # - .:/app
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: redis
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis:/data
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+
+  db:
+    image: mariadb:11
+    container_name: mariadb
+    environment:
+      MARIADB_ROOT_PASSWORD: root
+      MARIADB_DATABASE: laravel
+      MARIADB_USER: laravel
+      MARIADB_PASSWORD: laravel
+    ports:
+      - "33066:3306"
+    volumes:
+      - db:/var/lib/mysql
+    restart: unless-stopped
+
+volumes:
+  storage:
+  cache:
+  db:
+  redis:
