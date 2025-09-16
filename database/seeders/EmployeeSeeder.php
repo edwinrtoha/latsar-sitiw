@@ -105,6 +105,33 @@ class EmployeeSeeder extends Seeder
         DB::beginTransaction();
 
         try {
+            // create role employee if not exists
+            if (!\Spatie\Permission\Models\Role::where('name', 'Employee')->exists()) {
+                $roleEmployee = \App\Models\Role::create(['name' => 'Employee']);
+                /*
+                    give role employee permission to lending
+                        'view',
+                        'view_any',
+                        'view_all',
+                        'create',
+                        'update',
+                        'update_all',
+                        'delete',
+                        'delete_any',
+                        'delete_all',
+                */
+                $roleEmployee->givePermissionTo([
+                    'view_lending',
+                    'view_any_lending',
+                    'view_all_lending',
+                    'create_lending',
+                    'update_lending',
+                    'update_all_lending',
+                    'delete_lending',
+                    'delete_any_lending',
+                    'delete_all_lending',
+                ]);
+            }
             $sikep->each(function ($item) {
                 $division = \App\Models\Division::firstOrCreate(
                     ['name' => $item['division']],
@@ -126,7 +153,7 @@ class EmployeeSeeder extends Seeder
                     ]
                 );
 
-                \App\Models\User::firstOrCreate(
+                $user = \App\Models\User::firstOrCreate(
                     ['name' => $item['name']],
                     [
                         'name' => $item['name'],
@@ -135,6 +162,18 @@ class EmployeeSeeder extends Seeder
                         'person_id' => $person->id,
                     ]
                 );
+
+                // assign user to role employee
+                $user->assignRole('Employee');
+                
+                // if division exists as role, assign it
+                if (\Spatie\Permission\Models\Role::where('name', $item['division'])->exists()) {
+                    $user->assignRole($item['division']);
+                }
+                else {
+                    \Spatie\Permission\Models\Role::create(['name' => $item['division']]);
+                }
+                $user->assignRole($item['division']);
             });
 
             DB::commit();
