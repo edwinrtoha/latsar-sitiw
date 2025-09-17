@@ -1,16 +1,15 @@
 version: "3.9"
 
 services:
-  app:
+  simpera_dev:
     build:
       context: .
       dockerfile: Dockerfile
-    image: myorg/laravel-frankenphp:latest
-    container_name: app-frankenphp
+    image: simpera-dev/laravel-frankenphp:latest
     env_file:
       - docker/app.env
-    ports:
-      - "8088:80"
+    expose:
+      - 80
     depends_on:
       - db
       - redis
@@ -20,6 +19,10 @@ services:
       - storage:/app/storage
       - cache:/app/bootstrap/cache
       - ./docker/Caddyfile:/etc/caddy/Caddyfile
+      - ./.env:/app/.env
+    networks:
+      - simpera_dev_default
+      - nginx-net
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost/healthz || exit 1"]
       interval: 30s
@@ -28,10 +31,9 @@ services:
     restart: unless-stopped
 
   queue:
-    image: myorg/laravel-frankenphp:latest
-    container_name: worker-queue
+    image: simpera-dev/laravel-frankenphp:latest
     depends_on:
-      - app
+      - simpera_dev
       - redis
       - db
     env_file:
@@ -43,13 +45,15 @@ services:
       - cache:/app/bootstrap/cache
       # Dev only:
       # - .:/app
+    networks:
+      - simpera_dev_default
+      - nginx-net
     restart: unless-stopped
 
   scheduler:
-    image: myorg/laravel-frankenphp:latest
-    container_name: worker-scheduler
+    image: simpera-dev/laravel-frankenphp:latest
     depends_on:
-      - app
+      - simpera_dev
       - redis
       - db
     env_file:
@@ -61,21 +65,25 @@ services:
       - cache:/app/bootstrap/cache
       # Dev only:
       # - .:/app
+    networks:
+      - simpera_dev_default
+      - nginx-net
     restart: unless-stopped
 
   redis:
     image: redis:7-alpine
-    container_name: redis
     command: ["redis-server", "--appendonly", "yes"]
     volumes:
       - redis:/data
+    networks:
+      - simpera_dev_default
+      - nginx-net
     ports:
       - "6379:6379"
     restart: unless-stopped
 
   db:
     image: mariadb:11
-    container_name: mariadb
     environment:
       MARIADB_ROOT_PASSWORD: root
       MARIADB_DATABASE: laravel
@@ -85,6 +93,9 @@ services:
       - "33066:3306"
     volumes:
       - db:/var/lib/mysql
+    networks:
+      - simpera_dev_default
+      - nginx-net
     restart: unless-stopped
 
 volumes:
@@ -92,3 +103,9 @@ volumes:
   cache:
   db:
   redis:
+
+networks:
+  simpera_dev_default:
+#    external: true
+  nginx-net:
+    external: true
