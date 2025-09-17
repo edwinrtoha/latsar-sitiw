@@ -13,25 +13,35 @@ return new class extends Migration
         $driver = DB::getDriverName();
 
         if (in_array($driver, ['mysql', 'mariadb'])) {
-            // --- MySQL/MariaDB path: cukup MODIFY kolom + pasang ulang PK ---
-            // model_has_roles
+            DB::statement('SET FOREIGN_KEY_CHECKS=0');
+
+            // ===== model_has_roles =====
             Schema::table('model_has_roles', function (Blueprint $table) {
-                $table->dropPrimary();
+                // FK default Spatie: model_has_roles_role_id_foreign
+                // Drop via kolom agar nama index otomatis terselesaikan
+                try { $table->dropForeign(['role_id']); } catch (\Throwable $e) {}
+                // Nama PK default: model_has_roles_role_model_type_primary
+                try { $table->dropPrimary('model_has_roles_role_model_type_primary'); } catch (\Throwable $e) { $table->dropPrimary(); }
             });
             DB::statement('ALTER TABLE model_has_roles MODIFY model_id CHAR(36) NOT NULL');
             Schema::table('model_has_roles', function (Blueprint $table) {
                 $table->primary(['role_id', 'model_id', 'model_type'], 'model_has_roles_role_model_type_primary');
+                // Re-create FK
+                $table->foreign('role_id')->references('id')->on('roles')->cascadeOnDelete();
             });
 
-            // model_has_permissions
+            // ===== model_has_permissions =====
             Schema::table('model_has_permissions', function (Blueprint $table) {
-                $table->dropPrimary();
+                try { $table->dropForeign(['permission_id']); } catch (\Throwable $e) {}
+                try { $table->dropPrimary('model_has_permissions_permission_model_type_primary'); } catch (\Throwable $e) { $table->dropPrimary(); }
             });
             DB::statement('ALTER TABLE model_has_permissions MODIFY model_id CHAR(36) NOT NULL');
             Schema::table('model_has_permissions', function (Blueprint $table) {
                 $table->primary(['permission_id', 'model_id', 'model_type'], 'model_has_permissions_permission_model_type_primary');
+                $table->foreign('permission_id')->references('id')->on('permissions')->cascadeOnDelete();
             });
 
+            DB::statement('SET FOREIGN_KEY_CHECKS=1');
             return;
         }
 
