@@ -106,7 +106,9 @@
                 <div class="flex flex-col">
                     <div>Menyetujui</div>
                     <div>Panitera</div>
-                    <div class="h-[3cm]"></div>
+                    <div class="h-[3cm]">
+                        <img class="max-h-[3cm] w-full" src="{{ $data->workflow_histories->where('state.state_name', 'approved_by_panitera')->first()?->creator->person->signature_image_url }}" />
+                    </div>
                     <div>{{ $data->workflow_histories->where('state.state_name', 'approved_by_panitera')->first()?->creator->person->name }}</div>
                 </div>
                 <div class="flex flex-col col-span-full">
