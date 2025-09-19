@@ -23,7 +23,7 @@
                         MAHKAMAH AGUNG REPUBLIK INDONESIA<br>
                         DIREKTORAT JENDERAL BADAN PERADILAN UMUM<br>
                         PENGADILAN TINGGI MAKASSAR<br>
-                        <div class="text-md">PEGADILAN NEGERI SINJAI</div>
+                        <div class="text-md">PENGADILAN NEGERI SINJAI</div>
                     </h1>
                     <div class="text-xs">
                         <p class="text-center">Jl.Jenderal Sudirman No. 1 Balangnipa, Sinjai Utara, Kabupaten Sinjai, Sulawesi Selatan</p>
@@ -106,7 +106,9 @@
                 <div class="flex flex-col">
                     <div>Menyetujui</div>
                     <div>Panitera</div>
-                    <div class="h-[3cm]"></div>
+                    <div class="h-[3cm]">
+                        <img class="max-h-[3cm] w-full" src="{{ $data->workflow_histories->where('state.state_name', 'approved_by_panitera')->first()?->creator->person->signature_image_url }}" />
+                    </div>
                     <div>{{ $data->workflow_histories->where('state.state_name', 'approved_by_panitera')->first()?->creator->person->name }}</div>
                 </div>
                 <div class="flex flex-col col-span-full">
