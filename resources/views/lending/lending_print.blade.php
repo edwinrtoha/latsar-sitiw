@@ -23,7 +23,7 @@
                         MAHKAMAH AGUNG REPUBLIK INDONESIA<br>
                         DIREKTORAT JENDERAL BADAN PERADILAN UMUM<br>
                         PENGADILAN TINGGI MAKASSAR<br>
-                        <div class="text-md">PEGADILAN NEGERI SINJAI</div>
+                        <div class="text-md">PENGADILAN NEGERI SINJAI</div>
                     </h1>
                     <div class="text-xs">
                         <p class="text-center">Jl.Jenderal Sudirman No. 1 Balangnipa, Sinjai Utara, Kabupaten Sinjai, Sulawesi Selatan</p>
