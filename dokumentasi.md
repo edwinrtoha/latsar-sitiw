@@ -271,7 +271,36 @@ erDiagram
 
 \* \) selain data milik sendiri
 ## D. Features
-### 1. Division
+### 1. Lending
+#### a. Flowchart
+##### i. Create
+```mermaid
+flowchart TD
+    start([start])
+    ended([end])
+
+    fillForm[/nomor_perkara, tujuan_peminjaman, durasi_peminjaman, tanggal_peminjaman, tanggal_pengembalian/]
+    validateFormNomorPerkara{berkas sedang di pinjam?}
+    errorBerkasSedangDipinjam@{ shape: curv-trap, label: "exception: Berkas sedang di pinjam" }
+
+    validateTanggalPengembalian{tanggal_pengembalian < tanggal_peminjaman}
+    errorTanggalPengembalian@{ shape: curv-trap, label: "exception: Tanggal pengembalian harus lebih dari tanggal peminjaman" }
+
+
+    storeData@{ shape: bow-rect, label: "save data" }
+
+    start--"mengisi form"-->fillForm
+    fillForm-->validateTanggalPengembalian
+    validateTanggalPengembalian--FALSE-->errorTanggalPengembalian
+    errorTanggalPengembalian-->ended
+    validateTanggalPengembalian--TRUE-->validateFormNomorPerkara
+    validateFormNomorPerkara--FALSE-->errorBerkasSedangDipinjam
+    errorBerkasSedangDipinjam-->ended
+    validateFormNomorPerkara--TRUE-->storeData
+    storeData-->ended
+```
+##### ii. Update
+### 2. Division
 #### a. Flowchart
 ##### i. Create
 ```mermaid
