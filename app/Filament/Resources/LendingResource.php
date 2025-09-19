@@ -89,7 +89,6 @@ class LendingResource extends Resource implements HasShieldPermissions
             ->columns([
                 Tables\Columns\TextColumn::make('nomor_perkara')->label(__('Nomor Perkara')),
                 Tables\Columns\TextColumn::make('tujuan_peminjaman')->label(__('Tujuan Peminjaman')),
-                Tables\Columns\TextColumn::make('user.name')->label(__('User')),
                 Tables\Columns\TextColumn::make('durasi_peminjaman')->label(__('Durasi Peminjaman')),
                 Tables\Columns\TextColumn::make('division.name')->label(__('Division')),
                 Tables\Columns\TextColumn::make('created_by')->label(__('Created By'))->getStateUsing(fn ($record) => $record?->creator?->name),
@@ -99,6 +98,7 @@ class LendingResource extends Resource implements HasShieldPermissions
             ])
             ->actions([
                 Tables\Actions\EditAction::make(),
+                Tables\Actions\DeleteAction::make(),
             ])
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([
