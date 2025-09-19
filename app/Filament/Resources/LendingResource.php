@@ -19,6 +19,22 @@ class LendingResource extends Resource implements HasShieldPermissions
     protected static ?string $model = Lending::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static ?string $pluralLabel = 'Lendings';
+
+    public static function getModelLabel(): string
+    {
+        return __('Lending'); // otomatis ambil dari file lang
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return __('Lendings');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('Lendings');
+    }
 
     public static function getPermissionPrefixes(): array
     {
@@ -70,11 +86,11 @@ class LendingResource extends Resource implements HasShieldPermissions
                 // ->relationship('user', 'name')->required(),
                 // Forms\Components\Select::make('division_id')->label(__('Division'))
                 // ->relationship('division', 'name')->required(),
-                Forms\Components\TextInput::make('nomor_perkara')->label(__('Nomor Perkara'))->required(),
-                Forms\Components\TextInput::make('tujuan_peminjaman')->label(__('Tujuan Peminjaman'))->required(),
-                Forms\Components\TextInput::make('durasi_peminjaman')->label(__('Durasi Peminjaman'))->type('number')->maxValue(3)->minValue(1)->required(),
-                Forms\Components\TextInput::make('tanggal_peminjaman')->label(__('Tanggal Peminjaman'))->type('date')->required(),
-                Forms\Components\TextInput::make('tanggal_pengembalian')->label(__('Tanggal Pengembalian'))->type('date'),
+                Forms\Components\TextInput::make('nomor_perkara')->label(__('Case Number'))->required(),
+                Forms\Components\TextInput::make('tujuan_peminjaman')->label(__('Purpose of Loan'))->required(),
+                Forms\Components\TextInput::make('durasi_peminjaman')->label(__('Loan Duration'))->type('number')->maxValue(3)->minValue(1)->required(),
+                Forms\Components\TextInput::make('tanggal_peminjaman')->label(__('Loan Date'))->type('date')->required(),
+                Forms\Components\TextInput::make('tanggal_pengembalian')->label(__('Return Date'))->type('date'),
                 Forms\Components\TextInput::make('last_state')
                     ->label(__('Last State'))
                     ->disabled()
@@ -87,9 +103,9 @@ class LendingResource extends Resource implements HasShieldPermissions
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('nomor_perkara')->label(__('Nomor Perkara')),
-                Tables\Columns\TextColumn::make('tujuan_peminjaman')->label(__('Tujuan Peminjaman')),
-                Tables\Columns\TextColumn::make('durasi_peminjaman')->label(__('Durasi Peminjaman')),
+                Tables\Columns\TextColumn::make('nomor_perkara')->label(__('Case Number')),
+                Tables\Columns\TextColumn::make('tujuan_peminjaman')->label(__('Purpose of Loan')),
+                Tables\Columns\TextColumn::make('durasi_peminjaman')->label(__('Loan Duration')),
                 Tables\Columns\TextColumn::make('division.name')->label(__('Division')),
                 Tables\Columns\TextColumn::make('created_by')->label(__('Created By'))->getStateUsing(fn ($record) => $record?->creator?->name),
             ])
