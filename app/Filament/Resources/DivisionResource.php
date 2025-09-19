@@ -19,6 +19,21 @@ class DivisionResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
+    public static function getModelLabel(): string
+    {
+        return __('Division'); // otomatis ambil dari file lang
+    }
+
+    public static function getPluralModelLabel(): string
+    {
+        return __('Divisions');
+    }
+
+    public static function getNavigationLabel(): string
+    {
+        return __('Divisions');
+    }
+
     public static function form(Form $form): Form
     {
         return $form
@@ -38,6 +53,7 @@ class DivisionResource extends Resource
             ])
             ->actions([
                 Tables\Actions\EditAction::make(),
+                Tables\Actions\DeleteAction::make(),
             ])
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([
