@@ -8,7 +8,7 @@ class WorkflowTransitionPermission extends ModelStd
 {
     public function permission()
     {
-        return $this->hasOne(Permission::class, 'uuid', 'permission_id');
+        return $this->hasOne(Permission::class, 'id', 'permission_id');
     }
 
     public function workflow_transition()
