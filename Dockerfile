@@ -55,6 +55,9 @@ ARG GIT_REFRESH=static
 
 RUN echo "${GIT_REFRESH}"
 
+RUN --mount=type=ssh mkdir -p /root/.ssh && \
+ssh-keyscan gitlab.com >> /root/.ssh/known_hosts
+
 # Clone repo Laravel (tetap)
 RUN rm -rf ./public
 RUN --mount=type=ssh git clone git@gitlab.com:edwinrtoha/latsar-sitiw.git ./
