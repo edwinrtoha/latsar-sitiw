@@ -42,7 +42,6 @@ class PersonResource extends Resource
                     ->maxLength(65535),
                 Forms\Components\FileUpload::make('signature_image')
                     ->label(__('Signature Image'))
-                    ->required()
                     ->disk('s3')
                     ->directory('signature_image')
                     ->acceptedFileTypes(['image/jpeg', 'image/jpg', 'image/png']),
