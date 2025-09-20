@@ -27,7 +27,8 @@ class ListLendings extends ListRecords
             'late' => Tab::make()
                 ->label(__('Late'))
                 ->modifyQueryUsing(fn (Builder $query) =>
-                    $query->whereRaw("CAST(julianday(tanggal_pengembalian) - julianday(tanggal_peminjaman) AS INTEGER) > 3 OR (tanggal_pengembalian IS NULL AND CAST(julianday() - julianday(tanggal_peminjaman) AS INTEGER) > 3)")
+                    $query->whereRaw("(tanggal_pengembalian IS NULL AND CAST(julianday(tanggal_pengembalian) - julianday(tanggal_peminjaman) AS INTEGER) > 3)
+                    OR (tanggal_pengembalian IS NULL AND CAST(julianday() - julianday(tanggal_peminjaman) AS INTEGER) > 3)")
                 ),
             'done' => Tab::make()
                 ->label(__('Done'))
