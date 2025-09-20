@@ -7,6 +7,7 @@ use Filament\Actions;
 use Filament\Resources\Components\Tab;
 use Illuminate\Database\Eloquent\Builder;
 use Filament\Resources\Pages\ListRecords;
+use Illuminate\Support\Facades\DB;
 
 class ListLendings extends ListRecords
 {
@@ -26,10 +27,21 @@ class ListLendings extends ListRecords
                 ->label(__('All')),
             'late' => Tab::make()
                 ->label(__('Late'))
-                ->modifyQueryUsing(fn (Builder $query) =>
-                    $query->whereRaw("(tanggal_pengembalian IS NULL AND CAST(julianday(tanggal_pengembalian) - julianday(tanggal_peminjaman) AS INTEGER) > 3)
-                    OR (tanggal_pengembalian IS NULL AND CAST(julianday() - julianday(tanggal_peminjaman) AS INTEGER) > 3)")
-                ),
+                ->modifyQueryUsing(function (Builder $query) {
+                    $days   = 3;
+                    $driver = DB::getDriverName();
+
+                    // end_date = tanggal_pengembalian kalau ada, kalau tidak pakai tanggal hari ini
+                    if ($driver === 'sqlite') {
+                        // julianday() → selisih hari (float), CAST ... AS INTEGER → buang pecahan (hari penuh)
+                        $expr = "CAST(julianday(COALESCE(tanggal_pengembalian, date('now'))) - julianday(tanggal_peminjaman) AS INTEGER)";
+                    } else {
+                        // MySQL/MariaDB
+                        $expr = "DATEDIFF(COALESCE(tanggal_pengembalian, CURDATE()), tanggal_peminjaman)";
+                    }
+
+                    $query->whereRaw("$expr > ?", [$days]);
+                }),
             'done' => Tab::make()
                 ->label(__('Done'))
                 ->modifyQueryUsing(fn (Builder $query) => $query->whereNotNull('tanggal_pengembalian'))
