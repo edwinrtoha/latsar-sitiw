@@ -50,8 +50,11 @@ COPY --from=composer:2.5 /usr/bin/composer /usr/bin/composer
 FROM base-php AS builder
 WORKDIR /src
 
-RUN --mount=type=ssh mkdir -p /root/.ssh && \
-ssh-keyscan gitlab.com >> /root/.ssh/known_hosts
+# === cache-buster ARG
+ARG GIT_REFRESH=static
+
+# jalankan SELALU saat build (karena echo $GIT_REFRESH mengubah cache key)
+RUN --mount=type=ssh bash -lc 'echo "$GIT_REFRESH" >/dev/null && rm -rf .git ./* && git clone --depth=1 git@gitlab.com:edwinrtoha/latsar-sitiw.git ./'
 
 # Clone repo Laravel (tetap)
 RUN rm -rf ./public
