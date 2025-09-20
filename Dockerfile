@@ -53,8 +53,7 @@ WORKDIR /src
 # === cache-buster ARG
 ARG GIT_REFRESH=static
 
-# jalankan SELALU saat build (karena echo $GIT_REFRESH mengubah cache key)
-RUN --mount=type=ssh bash -lc 'echo "$GIT_REFRESH" >/dev/null && rm -rf .git ./* && git clone --depth=1 git@gitlab.com:edwinrtoha/latsar-sitiw.git ./'
+RUN echo "${GIT_REFRESH}"
 
 # Clone repo Laravel (tetap)
 RUN rm -rf ./public
