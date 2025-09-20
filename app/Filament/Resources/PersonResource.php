@@ -26,20 +26,6 @@ class PersonResource extends Resource
                 Forms\Components\TextInput::make('name')
                     ->required(false)
                     ->maxLength(255),
-                Forms\Components\Select::make('gender')
-                    ->options([
-                        'male'=>__('Male'),
-                        'female' => __('Female'),
-                    ])
-                    ->required(false),
-                Forms\Components\TextInput::make('birth_place')
-                    ->maxLength(255)
-                    ->required(false),
-                Forms\Components\TextInput::make('birth_date')
-                    ->type('date')
-                    ->required(false),
-                Forms\Components\Textarea::make('address')
-                    ->maxLength(65535),
                 Forms\Components\FileUpload::make('signature_image')
                     ->label(__('Signature Image'))
                     ->disk('s3')
