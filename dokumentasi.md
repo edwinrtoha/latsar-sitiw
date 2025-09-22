@@ -300,6 +300,42 @@ flowchart TD
     storeData-->ended
 ```
 ##### ii. Update
+##### iii. Update Workflow
+```mermaid
+flowchart TD
+    start([start])
+    ended([end])
+    doApproval[/approval/]
+    ifApprovalHukum{approval=='approved_by_panmud_hukum'}
+    checkPermissionHukum{"'approval_by_panmud_hukum' in permissions"}
+    ifApprovalPanitera{approval=='approved_by_panitera'}
+    checkPermissionPanitera{"'approval_by_panitera' in permissions"}
+    ifApprovalKetua{approval=='approved_by_ketua'}
+    checkPermissionKetua{"'approval_by_ketua' in permissions"}
+    errorUnauthorized@{ shape: curv-trap, "exception: unauthorized"}
+    storeData@{ shape: bow-rect, label: "save data" }
+
+    start-->doApproval
+
+    doApproval-->ifApprovalHukum
+    
+    ifApprovalHukum--FALSE-->ifApprovalPanitera
+    ifApprovalHukum--TRUE-->checkPermissionHukum
+    checkPermissionHukum--FALSE-->errorUnauthorized
+    checkPermissionHukum--TRUE-->storeData
+    
+    ifApprovalPanitera--FALSE-->ifApprovalKetua
+    ifApprovalPanitera--TRUE-->checkPermissionPanitera
+    checkPermissionPanitera--FALSE-->errorUnauthorized
+    checkPermissionPanitera--TRUE-->storeData
+
+    ifApprovalKetua--FALSE-->errorUnauthorized
+    checkPermissionKetua--FALSE-->errorUnauthorized
+    checkPermissionKetua--TRUE-->storeData
+
+    storeData-->ended
+    errorUnauthorized-->ended
+```
 ### 2. Division
 #### a. Flowchart
 ##### i. Create
