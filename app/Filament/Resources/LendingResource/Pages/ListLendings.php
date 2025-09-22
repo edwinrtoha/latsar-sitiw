@@ -25,6 +25,9 @@ class ListLendings extends ListRecords
         return [
             'all' => Tab::make()
                 ->label(__('All')),
+            'active' => Tab::make()
+                ->label(__('Active'))
+                ->modifyQueryUsing(fn (Builder $query) => $query->whereNull('tanggal_pengembalian')),
             'late' => Tab::make()
                 ->label(__('Late'))
                 ->modifyQueryUsing(function (Builder $query) {
