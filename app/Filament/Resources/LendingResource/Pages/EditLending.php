@@ -8,6 +8,7 @@ use App\Filament\Resources\LendingResource;
 use Filament\Actions;
 use Filament\Actions\Action;
 use Filament\Resources\Pages\EditRecord;
+use Illuminate\Support\Facades\Auth;
 
 class EditLending extends EditRecord
 {
@@ -23,7 +24,7 @@ class EditLending extends EditRecord
                 ->url(route('lending.print', ['id' => $this->record->id]), true)
                 ->color('success')
                 ->requiresConfirmation()
-                ->visible(fn ($record) => $record->workflow_histories->where('state.state_name', 'approved_by_panitera')?->first()),
+                ->visible(fn ($record) => $record->workflow_histories->where('state.state_name', 'approved_by_panitera')?->first() && (Auth::user()->id == $record->user_id || Auth::user()->id == $record->created_by)),
             WorkflowAction::make($this->getModel()::findOrFail($this->record->id)->toArray()['next_states']),
         ];
     }
