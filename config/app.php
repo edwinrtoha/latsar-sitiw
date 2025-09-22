@@ -15,6 +15,10 @@ return [
 
     'name' => env('APP_NAME', 'Laravel'),
 
+    'satker' => env('SATKER', ''),
+
+    'logo' => env('SATKER_LOGO', ''),
+
     /*
     |--------------------------------------------------------------------------
     | Application Environment
