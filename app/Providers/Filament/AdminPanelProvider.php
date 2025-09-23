@@ -28,6 +28,7 @@ class AdminPanelProvider extends PanelProvider
             ->default()
             ->id('admin')
             ->path('admin')
+            ->databaseNotifications()
             ->favicon(config('app.logo'))
             ->brandLogo(fn () => view('vendor.filament.components.brand'))
             ->brandLogoHeight("60px")
