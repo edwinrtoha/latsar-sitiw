@@ -47,7 +47,14 @@ class ListLendings extends ListRecords
                 }),
             'done' => Tab::make()
                 ->label(__('Done'))
-                ->modifyQueryUsing(fn (Builder $query) => $query->whereNotNull('tanggal_pengembalian'))
+                ->modifyQueryUsing(fn (Builder $query) => $query->whereNotNull('tanggal_pengembalian')),
+            'rejected' => Tab::make()
+                ->label(__('Rejected'))
+                ->modifyQueryUsing(fn (Builder $query) => $query->whereHas('workflow_histories', function ($query) {
+                    $query->whereHas('state', function ($query) {
+                        $query->where('state_name', 'like', 'rejected\_%');
+                    });
+                })),
         ];
     }
 }
