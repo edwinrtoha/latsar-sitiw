@@ -53,7 +53,8 @@ class LendingResource extends Resource implements HasShieldPermissions
             'approval_panmud_hukum',
             'approval_panitera',
             'approval_ketua_pengadilan',
-            'export'
+            'export',
+            'print',
         ];
     }
 

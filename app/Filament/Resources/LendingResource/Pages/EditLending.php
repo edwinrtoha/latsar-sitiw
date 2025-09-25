@@ -24,7 +24,14 @@ class EditLending extends EditRecord
                 ->url(route('lending.print', ['id' => $this->record->id]), true)
                 ->color('success')
                 ->requiresConfirmation()
-                ->visible(fn ($record) => $record->workflow_histories->where('state.state_name', 'approved_by_panitera')?->first() && (Auth::user()->id == $record->user_id || Auth::user()->id == $record->created_by)),
+                ->visible(fn ($record) => 
+                    $record->workflow_histories->where('state.state_name', 'approved_by_panitera')?->first() && (
+                        (
+                            Auth::user()->id == $record->user_id || Auth::user()->id == $record->created_by
+                        ) ||
+                        Auth::user()->hasPermissionTo('print_lending')
+                    )
+                ),
             WorkflowAction::make($this->getModel()::findOrFail($this->record->id)->toArray()['next_states']),
         ];
     }
