@@ -53,6 +53,7 @@ class LendingResource extends Resource implements HasShieldPermissions
             'approval_panmud_hukum',
             'approval_panitera',
             'approval_ketua_pengadilan',
+            'export'
         ];
     }
 
@@ -125,7 +126,8 @@ class LendingResource extends Resource implements HasShieldPermissions
             ])
             ->headerActions([
                 ExportAction::make()
-                    ->exporter(LendingExporter::class),
+                    ->exporter(LendingExporter::class)
+                    ->visible(fn () => auth()->user()?->hasPermissionTo('export_lending') ?? false),
             ]);
     }
 
