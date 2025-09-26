@@ -22,6 +22,8 @@ class LendingExporter extends Exporter
                 ->label(__('Division')),
             ExportColumn::make('nomor_perkara')
                 ->label(__('Case Number')),
+            ExportColumn::make('last_state.state_label')
+                ->label(__('Last State')),
             ExportColumn::make('tujuan_peminjaman')
                 ->label(__('Purpose of Loan')),
             ExportColumn::make('durasi_peminjaman')
