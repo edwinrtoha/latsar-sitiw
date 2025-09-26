@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Auth;
 class Lending extends ModelStd
 {
     use ModelHasWorkflow;
+    use SoftDeletes;
     var $appends = ['next_states', 'last_state'];
 
     public function workflow_histories()
