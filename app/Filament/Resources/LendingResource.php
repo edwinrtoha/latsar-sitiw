@@ -108,6 +108,8 @@ class LendingResource extends Resource implements HasShieldPermissions
         return $table
             ->columns([
                 Tables\Columns\TextColumn::make('nomor_perkara')->label(__('Case Number')),
+                Tables\Columns\BadgeColumn::make('last_state.state_label')
+                    ->label(__('Last State')),
                 Tables\Columns\TextColumn::make('tujuan_peminjaman')->label(__('Purpose of Loan')),
                 Tables\Columns\TextColumn::make('durasi_peminjaman')->label(__('Loan Duration')),
                 Tables\Columns\TextColumn::make('division.name')->label(__('Division')),
