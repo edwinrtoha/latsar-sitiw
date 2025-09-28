@@ -32,7 +32,7 @@ class AdminPanelProvider extends PanelProvider
             ->favicon(config('app.logo'))
             ->brandLogo(fn () => view('vendor.filament.components.brand'))
             ->brandLogoHeight("60px")
-            ->login()
+            ->login(\App\Filament\Pages\Auth\Login::class)
             ->colors([
                 'primary' => Color::Amber,
             ])
