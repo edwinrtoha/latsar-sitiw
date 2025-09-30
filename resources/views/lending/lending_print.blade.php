@@ -42,6 +42,7 @@
             <h2 class="text-lg text-center font-bold my-4 underline">FORMULIR PEMINJAMAN BERKAS</h2>
 
             <div class="flex flex-grow flex-col h-full w-full">
+                <div class="flex flex-row w-full gap-4">
                 <table class="w-full">
                     <tr>
                         <td class="w-2/7">Nama</td>
@@ -69,6 +70,11 @@
                         <td class="w-full border-dotted border-b-2">{{ $data['tujuan_peminjaman'] }}</td>
                     </tr>
                 </table>
+                    
+                    <div class="w-1/4">
+                        <img src="data:image/png;base64,{{ $qr_code }}" alt="Logo" class="mx-auto mb-4 w-full">
+                    </div>
+                </div>
     
     
                 <table class="w-full border border-collapse border-black mt-4">
