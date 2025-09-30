@@ -3,6 +3,7 @@ namespace App\Traits;
 
 use Edwinrtoha\Laravelboilerplate\Models\WorkflowHistory;
 use Edwinrtoha\Laravelboilerplate\Models\WorkflowTransition;
+use Illuminate\Support\Facades\Auth;
 
 trait ModelHasWorkflow
 {
@@ -15,6 +16,9 @@ trait ModelHasWorkflow
 
     public function getNextStatesAttribute()
     {
+        if (!Auth::check()) {
+            return [];
+        }
         $workflow = $this->workflow_histories()->latest()->first();
         $session_permission = auth()->user()->getAllPermissions()->pluck('id');
         if ($workflow) {
