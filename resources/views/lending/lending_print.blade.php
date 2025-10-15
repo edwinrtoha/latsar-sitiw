@@ -96,13 +96,7 @@
                 </table>
             </div>
 
-            <div class="grid grid-cols-3 gap-10 pb-20 text-center">
-                <div class="flex flex-col">
-                    <div>Peminjam</div>
-                    <div>&nbsp;</div>
-                    <div class="h-[3cm]"></div>
-                    <div>{{ $data['user']['name'] }}</div>
-                </div>
+            <div class="grid grid-cols-2 gap-10 pb-20 text-center">
                 <div class="flex flex-col">
                     <div>Meneliti</div>
                     <div>Panitera Muda Hukum</div>
