@@ -6,6 +6,14 @@
 }
 
 :80 {
+	redir https://{host}{uri} permanent
+}
+
+:443 {
+	tls /certs/fullchain.crt /certs/privkey.key {
+		protocols tls1.2 tls1.3
+	}
+	
 	root * /app/public
 	encode zstd gzip
 
