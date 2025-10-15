@@ -91,7 +91,7 @@
                             <td class="border border-black px-2 py-1 text-center">1</td>
                             <td class="border border-black px-2 py-1">{{ $data['user']['name'] }}</td>
                             <td class="border border-black px-2 py-1 text-center">{{ \Carbon\Carbon::parse($data['tanggal_peminjaman'])->translatedFormat('d F Y') }}</td>
-                            <td class="border border-black px-2 py-1 text-center">{{ \Carbon\Carbon::parse($data['tanggal_pengembalian'])->translatedFormat('d F Y') }}</td>
+                            <td class="border border-black px-2 py-1 text-center">{{ $data['tanggal_pengembalian'] ? \Carbon\Carbon::parse($data['tanggal_pengembalian'])->translatedFormat('d F Y') : '' }}</td>
                         </tr>
                 </table>
             </div>
