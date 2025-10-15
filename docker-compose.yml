@@ -21,8 +21,8 @@ services:
       - /app/bootstrap/cache:/app/bootstrap/cache
       - ./docker/Caddyfile:/etc/caddy/Caddyfile
       - ./.env:/app/.env
-      - ./certs/fullchain.crt:/certs/fullchain.crt:ro
-      - ./certs/privkey.key:/certs/privkey.key:ro
+      - ~/certs/sibera/fullchain.crt:/certs/fullchain.crt:ro
+      - ~/certs/sibera/privkey.key:/certs/privkey.key:ro
     # networks:
     #   - simpera_dev_default
     #   - nginx-net
