@@ -7,12 +7,13 @@ services:
       dockerfile: Dockerfile
     image: simpera-dev/laravel-frankenphp:latest
     env_file:
-      - docker/app.env
-    expose:
-      - 80
+      - ./.env
+    ports:
+      - 80:80
+      - 443:443
     depends_on:
       - db
-      - redis
+    #   - redis
     volumes:
       # Dev only: uncomment untuk hot-reload (di prod sebaiknya tidak mount)
       # - .:/app
@@ -20,9 +21,11 @@ services:
       - cache:/app/bootstrap/cache
       - ./docker/Caddyfile:/etc/caddy/Caddyfile
       - ./.env:/app/.env
-    networks:
-      - simpera_dev_default
-      - nginx-net
+      - ./certs/fullchain.crt:/certs/fullchain.crt:ro
+      - ./certs/privkey.key:/certs/privkey.key:ro
+    # networks:
+    #   - simpera_dev_default
+    #   - nginx-net
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost/healthz || exit 1"]
       interval: 30s
@@ -34,10 +37,10 @@ services:
     image: simpera-dev/laravel-frankenphp:latest
     depends_on:
       - simpera_dev
-      - redis
+      # - redis
       - db
     env_file:
-      - docker/app.env
+      - ./.env
     working_dir: /app
     command: ["php", "artisan", "queue:work", "--sleep=1", "--tries=3", "--verbose"]
     volumes:
@@ -45,19 +48,19 @@ services:
       - cache:/app/bootstrap/cache
       # Dev only:
       # - .:/app
-    networks:
-      - simpera_dev_default
-      - nginx-net
+    # networks:
+    #   - simpera_dev_default
+    #   - nginx-net
     restart: unless-stopped
 
   scheduler:
     image: simpera-dev/laravel-frankenphp:latest
     depends_on:
       - simpera_dev
-      - redis
+      # - redis
       - db
     env_file:
-      - docker/app.env
+      - ./.env
     working_dir: /app
     command: ["php", "artisan", "schedule:work"]
     volumes:
@@ -65,47 +68,47 @@ services:
       - cache:/app/bootstrap/cache
       # Dev only:
       # - .:/app
-    networks:
-      - simpera_dev_default
-      - nginx-net
+    # networks:
+    #   - simpera_dev_default
+    #   - nginx-net
     restart: unless-stopped
 
-  redis:
-    image: redis:7-alpine
-    command: ["redis-server", "--appendonly", "yes"]
-    volumes:
-      - redis:/data
-    networks:
-      - simpera_dev_default
-      - nginx-net
-    ports:
-      - "6379:6379"
-    restart: unless-stopped
+  # redis:
+  #   image: redis:7-alpine
+  #   command: ["redis-server", "--appendonly", "yes"]
+  #   volumes:
+  #     - redis:/data
+  #   networks:
+  #     - simpera_dev_default
+  #     - nginx-net
+  #   ports:
+  #     - "6379:6379"
+  #   restart: unless-stopped
 
   db:
     image: mariadb:11
     environment:
       MARIADB_ROOT_PASSWORD: root
-      MARIADB_DATABASE: laravel
-      MARIADB_USER: laravel
-      MARIADB_PASSWORD: laravel
+      MARIADB_DATABASE: k0871117_sibera
+      MARIADB_USER: k0871117_sibera
+      MARIADB_PASSWORD: "vW#@?qaT2XhM[FDL"
     ports:
       - "33066:3306"
     volumes:
-      - db:/var/lib/mysql
-    networks:
-      - simpera_dev_default
-      - nginx-net
+      - ./dbdata:/var/lib/mysql
+    # networks:
+    #   - simpera_dev_default
+    #   - nginx-net
     restart: unless-stopped
 
 volumes:
   storage:
   cache:
   db:
-  redis:
+  # redis:
 
-networks:
-  simpera_dev_default:
-#    external: true
-  nginx-net:
-    external: true
+# networks:
+#   simpera_dev_default:
+# #    external: true
+#   nginx-net:
+#     external: true
