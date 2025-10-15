@@ -8,6 +8,8 @@ Route::get('/', function () {
     return redirect()->route('filament.admin.pages.dashboard');
 });
 
+Route::get('/health', [\App\Http\Controllers\HealthCheckController::class, 'index'])->name('health');
+
 Route::get('/login', fn () => redirect()->route('filament.admin.auth.login'))
     ->name('login');
 
