@@ -39,10 +39,6 @@ class PersonResource extends Resource
         return $table
             ->columns([
                 Tables\Columns\TextColumn::make('name')->label(__('Name'))->searchable()->sortable(),
-                Tables\Columns\TextColumn::make('gender')->label(__('Gender'))->searchable()->sortable(),
-                Tables\Columns\TextColumn::make('birth_place')->label(__('Birth Place'))->searchable()->sortable(),
-                Tables\Columns\TextColumn::make('birth_date')->label(__('Birth Date'))->searchable()->sortable(),
-                Tables\Columns\TextColumn::make('address')->label(__('Address'))->searchable()->sortable(),
             ])
             ->filters([
                 //
