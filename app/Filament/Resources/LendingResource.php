@@ -94,12 +94,14 @@ class LendingResource extends Resource implements HasShieldPermissions
                 Forms\Components\TextInput::make('tujuan_peminjaman')->label(__('Purpose of Loan'))->required(),
                 Forms\Components\TextInput::make('durasi_peminjaman')->label(__('Loan Duration'))->type('number')->maxValue(3)->minValue(1)->required(),
                 Forms\Components\TextInput::make('tanggal_peminjaman')->label(__('Loan Date'))->type('date')->required(),
-                Forms\Components\TextInput::make('tanggal_pengembalian')->label(__('Return Date'))->type('date'),
+                Forms\Components\TextInput::make('tanggal_pengembalian')->label(__('Return Date'))->type('date')
+                    ->visible(fn (string $operation) => $operation === 'edit'),
                 Forms\Components\TextInput::make('last_state')
                     ->label(__('Last State'))
                     ->disabled()
                     ->dehydrated(false)
-                    ->formatStateUsing(fn ($record) => $record?->last_state?->state_label),
+                    ->formatStateUsing(fn ($record) => $record?->last_state?->state_label)
+                    ->visible(fn (string $operation) => $operation === 'edit'),
             ]);
     }
 
