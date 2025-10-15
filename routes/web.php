@@ -5,7 +5,7 @@ use App\Livewire\PublicDocumentCheck;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('welcome');
+    return redirect()->route('filament.admin.pages.dashboard');
 });
 
 Route::get('/login', fn () => redirect()->route('filament.admin.auth.login'))
