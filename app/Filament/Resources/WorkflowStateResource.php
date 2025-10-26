@@ -4,6 +4,7 @@ namespace App\Filament\Resources;
 
 use App\Filament\Resources\WorkflowStateResource\Pages;
 use App\Filament\Resources\WorkflowStateResource\RelationManagers;
+use App\Models\Employee;
 use App\Models\WorkflowState;
 use Filament\Forms;
 use Filament\Forms\Form;
@@ -39,6 +40,24 @@ class WorkflowStateResource extends Resource
                 Forms\Components\TextInput::make('icon')
                     ->label(__('Icon'))
                     ->nullable(),
+                Forms\Components\Select::make('signatory_id')
+                    ->label(__('Signatory'))
+                    // Tetap gunakan relationship ke model Employee (kolom id ada di tabel employees)
+                    ->relationship('signatory', 'id')
+                    // Tampilkan label dari relasi turunan: employees->person->name
+                    ->getOptionLabelFromRecordUsing(fn (Employee $record) => $record->person?->name ?? '—')
+                    ->searchable()
+                    // Pencarian pakai join ke people agar bisa search & order by nama
+                    ->getSearchResultsUsing(function (string $search) {
+                        return Employee::query()
+                            ->join('people', 'people.id', '=', 'employees.person_id')
+                            ->where('people.name', 'like', "%{$search}%")
+                            ->orderBy('people.name')
+                            ->limit(50)
+                            ->pluck('people.name', 'employees.id'); // ['id' => 'label']
+                    })
+                    ->preload()   // opsional
+                    ->nullable()
             ]);
     }
 

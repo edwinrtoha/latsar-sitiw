@@ -97,25 +97,39 @@
             </div>
 
             <div class="grid grid-cols-2 gap-10 pb-20 text-center">
+                @php
+                    $panmud_hukum = $data->workflow_histories->where('state.state_name', 'approved_by_panmud_hukum')->last()?->signatory;
+                    $panitera = $data->workflow_histories->where('state.state_name', 'approved_by_panitera')->last()?->signatory;
+                    $ketua_pengadilan = $data->workflow_histories->where('state.state_name', 'approved_by_ketua_pengadilan')->last()?->signatory;
+                @endphp
                 <div class="flex flex-col">
                     <div>Meneliti</div>
                     <div>Panitera Muda Hukum</div>
-                    <div class="h-[3cm]"></div>
-                    <div>{{ $data->workflow_histories->where('state.state_name', 'approved_by_panmud_hukum')->first()->creator->person->name }}</div>
+                    <div class="h-[3cm]">
+                        <img class="max-h-[3cm] w-full" src="{{ url($panmud_hukum?->person?->signature_image_url ?? '') }}" />
+                    </div>
+                    <div>{{ $panmud_hukum?->person->name }}</div>
+                    <div>{{ strtoupper($panmud_hukum?->employee_number_type) }} : {{ $panmud_hukum?->employee_number }}</div>
                 </div>
                 <div class="flex flex-col">
                     <div>Menyetujui</div>
                     <div>Panitera</div>
-                    <div class="h-[3cm]">
-                        <img class="max-h-[3cm] w-full" src="{{ $data->workflow_histories->where('state.state_name', 'approved_by_panitera')->first()?->creator->person->signature_image_url }}" />
+                    <div class="h-[3cm] text-center">
+                        <img class="max-h-[3cm] w-full" src="{{ url($panitera?->person?->signature_image_url ?? '') }}" />
                     </div>
-                    <div>{{ $data->workflow_histories->where('state.state_name', 'approved_by_panitera')->first()?->creator->person->name }}</div>
+                    <div>{{ $panitera?->person?->name }}</div>
+                    <div>{{ strtoupper($panitera?->employee_number_type) }} : {{ $panitera?->employee_number }}</div>
                 </div>
-                <div class="flex flex-col col-span-full">
-                    <div>Mengetahui</div>
-                    <div>Ketua Pengadilan Negeri Sinjai Kelas II</div>
-                    <div class="h-[3cm]"></div>
-                    <div>ANTHONIE SPILKAM MONA,S.H.,M.H.</div>
+                <div class="col-span-full">
+                    <div class="flex flex-col w-1/2 m-auto">
+                        <div>Mengetahui</div>
+                        <div>Ketua Pengadilan Negeri Sinjai Kelas II</div>
+                        <div class="h-[3cm]">
+                            <img class="max-h-[3cm] w-full" src="{{ url($ketua_pengadilan?->person->signature_image_url ?? '') }}" />
+                        </div>
+                        <div>{{ $ketua_pengadilan?->person->name }}</div>
+                        <div>{{ strtoupper($ketua_pengadilan?->employee_number_type) }} : {{ $ketua_pengadilan?->employee_number }}</div>
+                    </div>
                 </div>
             </div>
         </div>
